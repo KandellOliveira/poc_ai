@@ -1,6 +1,7 @@
 package rag
 
 import (
+	"context"
 	"fmt"
 	"strings"
 
@@ -11,13 +12,13 @@ import (
 
 type Service struct {
 	llm    *llm.Client
-	vector *vector.Client
+	vector vector.Searcher
 	memory *memory.Store
 }
 
 func New(
 	llmClient *llm.Client,
-	vectorClient *vector.Client,
+	vectorClient vector.Searcher,
 	memoryStore *memory.Store,
 ) *Service {
 
@@ -35,7 +36,10 @@ func (s *Service) Ask(
 
 	history, _ := s.memory.Get(userID)
 
-	contextDocs, _ := s.vector.Search(nil)
+	contextDocs, err := s.vector.Search(context.Background(), nil, 3)
+	if err != nil {
+		return "", err
+	}
 
 	prompt := fmt.Sprintf(`
 Você é um assistente corporativo.
@@ -57,7 +61,6 @@ Responda usando apenas os documentos.
 	)
 
 	response, err := s.llm.Generate(prompt)
-
 	if err != nil {
 		return "", err
 	}
