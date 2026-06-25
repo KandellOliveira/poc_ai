@@ -64,7 +64,7 @@ func (c *Client) Search(ctx context.Context, query []float32, limit uint64) ([]s
 }
 
 func (c *Client) CreateCollection(ctx context.Context, collection string, size uint64, distance qdrant.Distance) error {
-	_, err := c.qClient.CreateCollection(ctx, &qdrant.CreateCollection{
+	err := c.qClient.CreateCollection(ctx, &qdrant.CreateCollection{
 		CollectionName: collection,
 		VectorsConfig: qdrant.NewVectorsConfig(&qdrant.VectorParams{
 			Size:     size,
