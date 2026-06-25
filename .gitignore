@@ -1,0 +1,40 @@
+# Go
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace files
+go.work
+
+# Dependency directories
+/vendor/
+
+# Build output
+api
+
+# Editor files
+*.swp
+*.swo
+*~
+.DS_Store
+
+# VS Code
+.vscode/
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+
+# OS generated files
+Thumbs.db
